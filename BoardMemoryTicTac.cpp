@@ -1,10 +1,10 @@
 #include <iostream>
 #include "BoardGame_Framework.h"
-#include "BoardTicToc.h"
+#include "BoardMemoryTicTac.h"
 
 using namespace std;
 TicBoard::TicBoard():bgf::Board<char>(3,3,BLANK){
-    
+
 }
 bool TicBoard::update_board(const bgf::Move<char>& move){
     int x = move.get_x();
