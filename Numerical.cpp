@@ -65,20 +65,42 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const
 
 
 
+#include "NumericalUI.h"
+
 std::array<std::shared_ptr<bgf::Player<int>>, 2>
 NumericalUI::setup_players()
 {
     std::string name1 = prompt_player_name("Player 1");
     std::string name2 = prompt_player_name("Player 2");
+    bgf::PlayerType type1 = prompt_player_type("Player 1");
+    bgf::PlayerType type2 = prompt_player_type("Player 2");
+    std::shared_ptr<bgf::Player<int>> player1;
+    std::shared_ptr<bgf::Player<int>> player2;
+    if (type1 == bgf::PlayerType::HUMAN)
+    {
+        player1 = std::make_shared<bgf::Player<int>>(
+            name1, 1, bgf::PlayerType::HUMAN
+        );
+       
 
-    auto player1 = std::make_shared<bgf::Player<int>>(
-        name1, 1, bgf::PlayerType::HUMAN
-    );
 
-    auto player2 = std::make_shared<bgf::Player<int>>(
-        name2, 2, bgf::PlayerType::HUMAN
-    );
+    }
 
+    else if (type1 == bgf::PlayerType::RANDOM)
+    {
+        player1 = std::make_shared<bgf::RandomPlayer<int>>(name1, 1);
+        
+    }
+    if (type2 == bgf::PlayerType::HUMAN) {
+        player2 = std::make_shared<bgf::Player<int>>(
+            name2, 2, bgf::PlayerType::HUMAN
+        );
+
+    }
+    else if (type2 == bgf::PlayerType::RANDOM) {
+        player2 = std::make_shared<bgf::RandomPlayer<int>>(name2, 2);
+
+    }
     return { player1, player2 };
 }
 
