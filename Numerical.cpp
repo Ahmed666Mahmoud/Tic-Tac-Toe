@@ -63,41 +63,66 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const
     return moves;
 }
 
-
-
-#include "NumericalUI.h"
-
 std::array<std::shared_ptr<bgf::Player<int>>, 2>
 NumericalUI::setup_players()
 {
     std::string name1 = prompt_player_name("Player 1");
     std::string name2 = prompt_player_name("Player 2");
-    bgf::PlayerType type1 = prompt_player_type("Player 1");
-    bgf::PlayerType type2 = prompt_player_type("Player 2");
+    
     std::shared_ptr<bgf::Player<int>> player1;
     std::shared_ptr<bgf::Player<int>> player2;
-    if (type1 == bgf::PlayerType::HUMAN)
+    cout << "choose player 1 type\n";
+    cout << "1. Human\n";
+    cout << "2. Random Computer\n";
+    int x;
+
+    while (!(cin >> x) || (x != 1 && x != 2))
+    {
+        std::cout << "Invalid input!\n";
+
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
+
+        std::cout << "Please enter a valid Number: ";
+    }
+
+    if (x==1)
     {
         player1 = std::make_shared<bgf::Player<int>>(
             name1, 1, bgf::PlayerType::HUMAN
         );
-       
+
 
 
     }
 
-    else if (type1 == bgf::PlayerType::RANDOM)
+    else if (x==2)
     {
         player1 = std::make_shared<bgf::RandomPlayer<int>>(name1, 1);
-        
+
     }
-    if (type2 == bgf::PlayerType::HUMAN) {
+    cout << endl;
+    cout << "choose player 2 type\n";
+    cout << "1. Human\n";
+    cout << "2. Random Computer\n";
+    int y;
+
+    while (!(cin >> y) || (y != 1 && y != 2))
+    {
+        std::cout << "Invalid input!\n";
+
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
+
+        std::cout << "Please enter a valid Number: ";
+    }
+    if (y==1) {
         player2 = std::make_shared<bgf::Player<int>>(
             name2, 2, bgf::PlayerType::HUMAN
         );
 
     }
-    else if (type2 == bgf::PlayerType::RANDOM) {
+    else if (y==2) {
         player2 = std::make_shared<bgf::RandomPlayer<int>>(name2, 2);
 
     }
@@ -153,3 +178,4 @@ NumericalUI::get_human_move(const bgf::Player<int>& player)
 
     return move;
 }
+
