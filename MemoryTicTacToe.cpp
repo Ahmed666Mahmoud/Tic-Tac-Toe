@@ -1,6 +1,6 @@
 #include <iostream>
 #include "BoardGame_Framework.h"
-#include "BoardMemoryTicTac.h"
+#include "MemoryTicTacToe.h"
 
 using namespace std;
 TicBoard::TicBoard():bgf::Board<char>(3,3,BLANK){
