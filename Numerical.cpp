@@ -68,15 +68,15 @@ NumericalUI::setup_players()
 {
     std::string name1 = prompt_player_name("Player 1");
     std::string name2 = prompt_player_name("Player 2");
-    
+
     std::shared_ptr<bgf::Player<int>> player1;
     std::shared_ptr<bgf::Player<int>> player2;
-    cout << "choose player 1 type\n";
-    cout << "1. Human\n";
-    cout << "2. Random Computer\n";
+    std::cout << "choose player 1 type\n";
+    std::cout << "1. Human\n";
+    std::cout << "2. Random Computer\n";
     int x;
 
-    while (!(cin >> x) || (x != 1 && x != 2))
+    while (!(std::cin >> x) || (x != 1 && x != 2))
     {
         std::cout << "Invalid input!\n";
 
@@ -101,13 +101,13 @@ NumericalUI::setup_players()
         player1 = std::make_shared<bgf::RandomPlayer<int>>(name1, 1);
 
     }
-    cout << endl;
-    cout << "choose player 2 type\n";
-    cout << "1. Human\n";
-    cout << "2. Random Computer\n";
+    std::cout << std::endl;
+    std::cout << "choose player 2 type\n";
+    std::cout << "1. Human\n";
+    std::cout << "2. Random Computer\n";
     int y;
 
-    while (!(cin >> y) || (y != 1 && y != 2))
+    while (!(std::cin >> y) || (y != 1 && y != 2))
     {
         std::cout << "Invalid input!\n";
 
