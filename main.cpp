@@ -3,6 +3,7 @@
 #include "Numerical.h"
 #include "MemoryTicTacToe.h"
 #include "Inverse.h"
+#include "Diamond.h"
 #include <iostream>
 
 void play_xo() {
@@ -42,6 +43,15 @@ void play_inverse() {
     game.run();
 }
 
+void play_diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 
 int main() {
     while (true) {
@@ -52,6 +62,7 @@ int main() {
             << "2. Numerical Tic Tac Toe\n"
             << "3. Memory Tic Tac Toe\n"
             << "4. Inverse Tic Tac Toe\n"
+            << "5. Diamond Tic Tac Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -76,6 +87,9 @@ int main() {
             break;
         case 4:
             play_inverse();
+            break;
+        case 5:
+            play_diamond();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
