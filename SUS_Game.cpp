@@ -142,25 +142,29 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players()
 
     return { player1, player2 };
 }
-
-std::optional<bgf::Move<char>> SUSConsoleUI::get_human_move(const bgf::Player<char>& player) {
-    std::cout << "\nScore -> Player 1: " << board->get_score(0)
-        << " | Player 2: " << board->get_score(1) << "\n"
-        << player.get_name() << ", enter row, column and letter (S/U): ";
+std::optional<bgf::Move<char>> SUSConsoleUI::get_human_move(
+    const bgf::Player<char>& player)
+{
+   std:: cout << "\nScore -> Player 1: " << board->get_score(0)
+        << " | Player 2: " << board->get_score(1) << "\n";
 
     int x, y;
     char c;
-    while (true) {
-        if (std::cin >> x >> y >> c) {
-            c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-            if (x >= 0 && x <= 2 && y >= 0 && y <= 2 && (c == 'S' || c == 'U'))
-                break;
-        }
-        else {
-            std::cin.clear();
-        }
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Example: 1 2 S : ";
+
+    std:: cout << player.get_name()
+        << ", enter row, column and letter (S/U): ";
+
+    while (!(std::cin >> x >> y >> c) ||
+        x < 0 || x > 2 ||
+        y < 0 || y > 2 ||
+        (toupper(c) != 'S' && toupper(c) != 'U'))
+    {
+        std::cout << "Invalid input! Try again: ";
+        std::cin.clear();
+        std ::cin.ignore(1000, '\n');
     }
+
+    c = toupper(c);
+
     return bgf::Move<char>(x, y, c);
 }
