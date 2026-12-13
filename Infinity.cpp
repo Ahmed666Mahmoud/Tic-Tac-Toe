@@ -29,7 +29,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> Infinity_UI ::setup_players() 
     };
 }
 
-std::optional<bgf::Move<char>> InfinityMemory_UI ::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> Infinity_UI ::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
         << "), enter x and y (0 to 2): ";
