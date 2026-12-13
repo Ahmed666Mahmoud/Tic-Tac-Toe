@@ -91,7 +91,7 @@ std::optional<bgf::Move<char>> Pyramid_Tic_Tac_Toe_UI::get_human_move(const bgf:
     while (!(std::cin >> x >> y)|| x < 0 || x > 2 || y < 0 || y > 4 || (x==0 && ((y==0)||(y==1)||(y==3)||(y==4)))|| ((x==1)&&((y==0)||(y==4))))  {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter two numbers in thier ranges : ";
+        std::cout << "Invalid input. Please enter two numbers in their ranges : ";
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());
