@@ -99,6 +99,9 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> XOConsoleUI::setup_players() {
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+                   std::cout << "Smart AI is not available yet, using Random Computer.\n";
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
