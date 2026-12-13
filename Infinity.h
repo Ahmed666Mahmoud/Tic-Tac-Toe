@@ -7,7 +7,7 @@
 #include <array>
 
 
-class Infinity._UI :public bgf::ConsoleUI<char>{
+class Infinity_UI :public bgf::ConsoleUI<char>{
 
     public: 
     Infinity_UI();
