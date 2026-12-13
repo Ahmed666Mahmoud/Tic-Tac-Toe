@@ -4,7 +4,7 @@
 #include <limits>
 #include <cstdlib>
 
-XOBoard::XOBoard()
+TicTacToe4x4Board::TicTacToe4x4Board()
     : bgf::Board<char>(4, 4, BLANK) {
         board[0][0] = 'O';
         board[0][1] = 'X';
@@ -15,7 +15,7 @@ XOBoard::XOBoard()
         board[3][2] = 'X';
         board[3][3] = 'O';}
 
-bool XOBoard::update_board(const bgf::Move<char>& move) {
+bool TicTacToe4x4Board::update_board(const bgf::Move<char>& move) {
 
 if (!move.has_origin()){return false ;}
 int x = move.get_x();
@@ -46,7 +46,7 @@ board[x][y] = sym;
 
 
 
-bool XOBoard::is_win(const bgf::Player<char>& player) const {
+bool TicTacToe4x4Board::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
     for (int i = 0; i < 4; ++i) {
@@ -63,17 +63,18 @@ bool XOBoard::is_win(const bgf::Player<char>& player) const {
         || (board[1][3] == s && board[2][2] == s && board[3][1] == s);
 }
 
-bool XOBoard::is_draw(const bgf::Player<char>& player) const {
+bool TicTacToe4x4Board::is_draw(const bgf::Player<char>& player) const {
     return false;
 }
 
-std::unique_ptr<bgf::Board<char>> XOBoard::clone() const {
-    return std::make_unique<XOBoard>(*this);
+std::unique_ptr<bgf::Board<char>> TicTacToe4x4Board::clone() const {
+    return std::make_unique<TicTacToe4x4Board>(*this);
 }
 
-std::vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const {
+std::vector<bgf::Move<char>> TicTacToe4x4Board::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
 
+    
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] == symbol) {
@@ -87,20 +88,17 @@ std::vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const {
     }
     return moves;
 }
-XOConsoleUI::XOConsoleUI()
+TicTacToe4x4UI::TicTacToe4x4UI()
     : bgf::ConsoleUI<char>(4) {
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> XOConsoleUI::setup_players() {
+std::array<std::shared_ptr<bgf::Player<char>>, 2> TicTacToe4x4UI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
         switch (type) {
         case bgf::PlayerType::RANDOM:
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        case bgf::PlayerType::AI:
-                   std::cout << "Smart AI is not available yet, using Random Computer.\n";
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
@@ -114,7 +112,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> XOConsoleUI::setup_players() {
     };
 }
 
-std::optional<bgf::Move<char>> XOConsoleUI::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> TicTacToe4x4UI::get_human_move(const bgf::Player<char>& player) {
     int x, y, fx, fy ;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
         << "), enter fx, fy, x and y (0 to 3): ";
