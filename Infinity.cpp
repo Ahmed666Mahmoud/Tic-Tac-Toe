@@ -2,11 +2,11 @@
 #include <iostream>
 #include <limits>
 
-Memory_UI::Memory_UI ()
+Infinity_UI::Infinity_UI ()
     : bgf::ConsoleUI<char>(3) {
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> Memory_UI ::setup_players() {
+std::array<std::shared_ptr<bgf::Player<char>>, 2> Infinity_UI ::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
@@ -29,7 +29,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> Memory_UI ::setup_players() {
     };
 }
 
-std::optional<bgf::Move<char>> Memory_UI ::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> InfinityMemory_UI ::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
         << "), enter x and y (0 to 2): ";
