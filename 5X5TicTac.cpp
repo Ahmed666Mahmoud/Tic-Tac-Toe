@@ -1,4 +1,4 @@
-#include"Headof55Tictac.h"
+#include"5X5TicTac.h"
 using namespace std;
 Tic5X5::Tic5X5():bgf::Board<char>(5,5,BLANK){
 
