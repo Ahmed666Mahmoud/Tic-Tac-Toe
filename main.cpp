@@ -86,6 +86,22 @@ void play_diamond() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_WordTic() {
+    auto ui = std::make_shared<WordTicConsole>();
+    auto board = std::make_shared<WordTic>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_5X5Tic() {
+    auto ui = std::make_shared< Tic5X5Console>();
+    auto board = std::make_shared<Tic5X5>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 
 int main() {
@@ -98,8 +114,10 @@ int main() {
             << "3. Memory Tic Tac Toe\n"
             << "4. Inverse Tic Tac Toe\n"
             << "5. Diamond Tic Tac Toe\n"
-            << "6. SUS Game"
-            << "7. Four in Row Game"
+            << "6. SUS Game\n"
+            << "7. Four in Row Game\n"
+            <<"8. Word Tic Tac Toe\n"
+            <<"9. 5 x 5 Tic Tac Toe\n"
 
             << "0. Exit\n"
             << "Choose a game: ";
@@ -134,6 +152,12 @@ int main() {
             break;
         case 7:
             play_Four_in_Row();
+            break;
+        case 8:
+            play_WordTic();
+            break;
+        case 9:
+            play_5X5Tic();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
