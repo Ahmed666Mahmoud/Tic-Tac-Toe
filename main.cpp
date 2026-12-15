@@ -5,6 +5,10 @@
 #include "Inverse.h"
 #include "Diamond.h"
 #include <iostream>
+#include "4-Letter_Game.h"
+#include "5X5TicTac.h"
+#include <ctime>
+#include <cstdlib>
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -51,9 +55,26 @@ void play_diamond() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_WordTic() {
+    auto ui = std::make_shared<WordTicConsole>();
+    auto board = std::make_shared<WordTic>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_5X5Tic() {
+    auto ui = std::make_shared<Tic5X5Console>();
+    auto board = std::make_shared<Tic5X5>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 
 int main() {
+      srand(time(0));
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
@@ -63,6 +84,8 @@ int main() {
             << "3. Memory Tic Tac Toe\n"
             << "4. Inverse Tic Tac Toe\n"
             << "5. Diamond Tic Tac Toe\n"
+            << "6. Word Tic-tac-toe\n"
+            << "7. 5 x 5 Tic Tac Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -90,6 +113,12 @@ int main() {
             break;
         case 5:
             play_diamond();
+            break;
+        case 6:
+            play_WordTic();
+            break;
+            case 7:
+            play_5X5Tic();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
