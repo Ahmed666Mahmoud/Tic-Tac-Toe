@@ -8,6 +8,8 @@
 #include "SUS_Game.h"
 #include "Four_in_Row.h"
 #include "Infinity.h"
+#include "4-Letter_Game.h"
+#include "5X5TicTac.h"
 
 void play_Infinity(){
 auto board = std::make_shared<InfinityTicTacToeBoard>();
