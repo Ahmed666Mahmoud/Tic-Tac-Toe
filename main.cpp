@@ -10,6 +10,8 @@
 #include "Infinity.h"
 #include "4-Letter_Game.h"
 #include "5X5TicTac.h"
+#include "4 x 4 Tic-Tac-Toe.h"
+#include "Pyramid Tic-Tac-Toe.h"
 
 void play_Infinity(){
 auto board = std::make_shared<InfinityTicTacToeBoard>();
@@ -104,6 +106,23 @@ void play_5X5Tic() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_4x4Tic() {
+    auto ui = std::make_shared<TicTacToe4x4UI>();
+    auto board = std::make_shared<TicTacToe4x4Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+    
+    void play_PyramidTic() {
+    auto ui = std::make_shared<Pyramid_Tic_Tac_Toe_UI>();
+    auto board = std::make_shared<Pyramid_Tic_Tac_Toe_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+    }
 
 
 int main() {
@@ -120,6 +139,9 @@ int main() {
             << "7. Four in Row Game\n"
             <<"8. Word Tic Tac Toe\n"
             <<"9. 5 x 5 Tic Tac Toe\n"
+            <<"10. Infinity Tic Tac Toe\n"
+            <<"11. 4 x 4 Tic Tac Toe\n"
+            <<"12. Pyramid Tic Tac Toe\n"
 
             << "0. Exit\n"
             << "Choose a game: ";
@@ -161,9 +183,14 @@ int main() {
         case 9:
             play_5X5Tic();
             break;
-                                      
         case 10:     
             play_Infinity();
+            break;
+        case 11:     
+            play_4x4Tic();
+            break;
+        case 12:     
+            play_PyramidTic();
             break;
             
                 
