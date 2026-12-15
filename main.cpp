@@ -5,10 +5,33 @@
 #include "Inverse.h"
 #include "Diamond.h"
 #include <iostream>
-#include "4-Letter_Game.h"
-#include "5X5TicTac.h"
-#include <ctime>
-#include <cstdlib>
+#include "SUS_Game.h"
+#include "Four_in_Row.h"
+
+void play_SUS() {
+    auto board = std::make_shared<SUSBoard>();
+    auto ui = std::make_shared<SUSConsoleUI>(board);
+
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+
+    std::cout << "Final score -> Player 1: " << board->get_score(0)
+        << " | Player 2: " << board->get_score(1) << "\n";
+}
+void play_Four_in_Row() {
+    auto board = std::make_shared<FourBoard>();
+
+    auto ui = std::make_shared<FourConsoleUI>();
+
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -55,26 +78,9 @@ void play_diamond() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-void play_WordTic() {
-    auto ui = std::make_shared<WordTicConsole>();
-    auto board = std::make_shared<WordTic>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-void play_5X5Tic() {
-    auto ui = std::make_shared<Tic5X5Console>();
-    auto board = std::make_shared<Tic5X5>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
 
 
 int main() {
-      srand(time(0));
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
@@ -84,8 +90,9 @@ int main() {
             << "3. Memory Tic Tac Toe\n"
             << "4. Inverse Tic Tac Toe\n"
             << "5. Diamond Tic Tac Toe\n"
-            << "6. Word Tic-tac-toe\n"
-            << "7. 5 x 5 Tic Tac Toe\n"
+            << "6. SUS Game"
+            << "7. Four in Row Game"
+
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -115,10 +122,10 @@ int main() {
             play_diamond();
             break;
         case 6:
-            play_WordTic();
+            play_SUS();
             break;
-            case 7:
-            play_5X5Tic();
+        case 7:
+            play_Four_in_Row();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
