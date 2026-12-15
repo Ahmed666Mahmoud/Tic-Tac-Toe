@@ -161,6 +161,12 @@ int main() {
         case 9:
             play_5X5Tic();
             break;
+                                      
+        case 10:     
+            play_Infinity();
+            break;
+            
+                
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
