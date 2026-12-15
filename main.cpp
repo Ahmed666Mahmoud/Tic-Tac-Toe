@@ -7,7 +7,15 @@
 #include <iostream>
 #include "SUS_Game.h"
 #include "Four_in_Row.h"
+#include "Infinity.h"
 
+void play_Infinity(){
+auto board = std::make_shared<InfinityTicTacToeBoard>();
+auto ui = std::make_shared<Infinity_UI>();
+auto players = ui->setup_players();
+bgf::GameEngine<char>game(board, players, ui);
+game.run();
+}
 void play_SUS() {
     auto board = std::make_shared<SUSBoard>();
     auto ui = std::make_shared<SUSConsoleUI>(board);
