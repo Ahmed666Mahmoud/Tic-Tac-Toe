@@ -73,12 +73,6 @@ bool InfinityTicTacToeBoard::update_board(const bgf::Move<char>& move)
     move_order.emplace_back(row, col);
     n_moves++;
 
-    if (has_three_in_a_row(symbol))
-    {
-        winning_symbol = symbol;
-        return true;
-    }
-
     if (move_order.size() > 6)
     {
         int oldest_row = move_order.front().first;
@@ -86,6 +80,10 @@ bool InfinityTicTacToeBoard::update_board(const bgf::Move<char>& move)
 
         board[oldest_row][oldest_col] = BLANK;
         move_order.pop_front();
+    }
+    if (has_three_in_a_row(symbol))
+    {
+        winning_symbol = symbol;
     }
 
     return true;
@@ -102,7 +100,7 @@ bool InfinityTicTacToeBoard::is_lose(const bgf::Player<char>& player) const
 }
 
 bool InfinityTicTacToeBoard::is_draw(const bgf::Player<char>& player) const
-{    
+{
     return false;
 }
 
