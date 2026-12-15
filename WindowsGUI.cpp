@@ -79,7 +79,12 @@ template<class T,class B> struct TypedSession final : Session {
     }
     bgf::GameStatus status()const override{return engine->get_status();}
     std::string statusMessage()const override{return engine->get_status_message();}
-    std::string turnMessage()const override{return "Turn: "+engine->get_current_player().get_name()+" ("+std::to_string(engine->get_current_player().get_symbol())+")";}
+    std::string turnMessage()const override{
+        std::string symbol;
+        if constexpr(std::is_same_v<T,char>) symbol.assign(1,engine->get_current_player().get_symbol());
+        else symbol=std::to_string(engine->get_current_player().get_symbol());
+        return "Turn: "+engine->get_current_player().get_name()+" ("+symbol+")";
+    }
     char currentChar()const override {if constexpr(std::is_same_v<T,char>)return engine->get_current_player().get_symbol();else return 0;}
     int currentInt()const override {if constexpr(std::is_same_v<T,int>)return engine->get_current_player().get_symbol();else return 0;}
     bool humanTurn()const override{return engine->get_current_player().get_type()==bgf::PlayerType::HUMAN;}

@@ -6,7 +6,7 @@ if(NOT WIN32)
 endif()
 
 add_executable(FCAIBoardGames WIN32
-    "XO-Windows.cpp"
+    "WindowsGUI.cpp"
     "XO_Game.cpp"
     "Numerical.cpp"
     "MemoryTicTacToe.cpp"
