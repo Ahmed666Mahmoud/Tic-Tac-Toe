@@ -158,8 +158,8 @@ void render(){if(!g_session)return;
     auto update=[&](const auto& matrix){for(int r=0;r<g_rows;++r)for(int c=0;c<g_cols;++c){using Cell=std::decay_t<decltype(matrix[r][c])>;std::string s;if constexpr(std::is_same_v<Cell,char>){s.assign(1,matrix[r][c]);}else{s=matrix[r][c]==0?" ":std::to_string(matrix[r][c]);}SetWindowTextA(g_cells[r*g_cols+c],s.c_str());EnableWindow(g_cells[r*g_cols+c],g_session->status()==bgf::GameStatus::IN_PROGRESS);}};
     if(auto b=g_session->charBoard())update(b->get_display_matrix());else if(auto b=g_session->intBoard())update(b->get_display_matrix());
     if(g_session->status()==bgf::GameStatus::IN_PROGRESS){std::string text=g_session->turnMessage();
-        if(g_kind==1)text+=" — select an unused number of matching parity";if(g_kind==5)text+=" — choose S or U";if(g_kind==7)text+=" — choose a letter";
-        if(g_kind==10)text+=" — select a piece, then an adjacent empty square";SetWindowTextA(g_status,text.c_str());}
+        if(g_kind==1)text+=" - select an unused number of matching parity";if(g_kind==5)text+=" - choose S or U";if(g_kind==7)text+=" - choose a letter";
+        if(g_kind==10)text+=" - select a piece, then an adjacent empty square";SetWindowTextA(g_status,text.c_str());}
     else {SetWindowTextA(g_status,g_session->statusMessage().c_str());if(!g_endShown){g_endShown=true;MessageBoxA(g_window,g_session->statusMessage().c_str(),"Game over",MB_OK|MB_ICONINFORMATION);}}
 }
 void doAI(){while(g_session&&g_session->status()==bgf::GameStatus::IN_PROGRESS&&!g_session->humanTurn()){int moves=g_session->moveCount();g_session->stepAI();if(g_session->moveCount()==moves)break;}}

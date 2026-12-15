@@ -27,4 +27,4 @@ FILES4:     MemoryTicTacToe.cpp, MemoryTicTacToe.h
 
 GITHUB:		https://github.com/Ahmed666Mahmoud/Tic-Tac-Toe
 VIDEO_DESIGN:	https://youtu.be/uqT3-mLKwEg
-VIDEO_GUI:	
+VIDEO_GUI:	https://youtu.be/nBAzshu5r4o
